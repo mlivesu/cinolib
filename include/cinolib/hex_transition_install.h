@@ -29,12 +29,12 @@
 *                                                                               *
 *                                                                               *
 *     Marco Livesu (marco.livesu@gmail.com)                                     *
-*     http://pers.ge.imati.cnr.it/livesu/                                       *
+*     https://mlivesu.github.io                                                 *
 *                                                                               *
-*     Italian National Research Council (CNR)                                   *
-*     Institute for Applied Mathematics and Information Technologies (IMATI)    *
-*     Via de Marini, 6                                                          *
-*     16149 Genoa,                                                              *
+*     Department of Mathematics and Computer Science                            *
+*     University of Cagliari                                                    *
+*     Via Ospedale, 72                                                          *
+*     09124 Cagliari,                                                           *
 *     Italy                                                                     *
 *********************************************************************************/
 #ifndef CINO_HEX_TRANSITION_INSTALL_H
