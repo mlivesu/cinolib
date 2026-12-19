@@ -25,7 +25,15 @@
 *  Author(s):                                                                   *
 *                                                                               *
 *     Marco Livesu (marco.livesu@gmail.com)                                     *
-*     http://pers.ge.imati.cnr.it/livesu/                                       *
+*     https://mlivesu.github.io                                                 *
+*                                                                               *
+*     Department of Mathematics and Computer Science                            *
+*     University of Cagliari                                                    *
+*     Via Ospedale, 72                                                          *
+*     09124 Cagliari,                                                           *
+*     Italy                                                                     *
+*                                                                               *
+*     and                                                                       *
 *                                                                               *
 *     Daniela Cabiddu                                                           *
 *     http://www.imati.cnr.it/index.php/people/8-curricula/119-daniela-cabiddu  *
@@ -34,7 +42,6 @@
 *     Institute for Applied Mathematics and Information Technologies (IMATI)    *
 *     Via de Marini, 6                                                          *
 *     16149 Genoa,                                                              *
-*     Italy                                                                     *
 *********************************************************************************/
 #include <cinolib/polygon_maximum_inscribed_circle.h>
 #include <cinolib/geometry/segment.h>
