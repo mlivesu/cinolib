@@ -25,7 +25,15 @@
 *  Author(s):                                                                   *
 *                                                                               *
 *     Marco Livesu (marco.livesu@gmail.com)                                     *
-*     http://pers.ge.imati.cnr.it/livesu/                                       *
+*     https://mlivesu.github.io                                                 *
+*                                                                               *
+*     Department of Mathematics and Computer Science                            *
+*     University of Cagliari                                                    *
+*     Via Ospedale, 72                                                          *
+*     09124 Cagliari,                                                           *
+*     Italy                                                                     *
+*                                                                               *
+*     and                                                                       *
 *                                                                               *
 *     Marianna Miola (marianna.miola@ge.imati.cnr.it)                           *
 *                                                                               *
@@ -33,7 +41,6 @@
 *     Institute for Applied Mathematics and Information Technologies (IMATI)    *
 *     Via de Marini, 6                                                          *
 *     16149 Genoa,                                                              *
-*     Italy                                                                     *
 *********************************************************************************/
 #ifndef CINO_MERGE_MESHES_AT_COINCIDENT_VERTICES_H
 #define CINO_MERGE_MESHES_AT_COINCIDENT_VERTICES_H

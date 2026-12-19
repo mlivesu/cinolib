@@ -25,7 +25,13 @@
 *  Author(s):                                                                   *
 *                                                                               *
 *     Marco Livesu (marco.livesu@gmail.com)                                     *
-*     http://pers.ge.imati.cnr.it/livesu/                                       *
+*     https://mlivesu.github.io                                                 *
+*                                                                               *
+*     Department of Mathematics and Computer Science                            *
+*     University of Cagliari                                                    *
+*     Via Ospedale, 72                                                          *
+*     09124 Cagliari,                                                           *
+*     Italy                                                                     *
 *                                                                               *
 *     and                                                                       *
 *                                                                               *
@@ -35,7 +41,6 @@
 *     Institute for Applied Mathematics and Information Technologies (IMATI)    *
 *     Via de Marini, 6                                                          *
 *     16149 Genoa,                                                              *
-*     Italy                                                                     *
 *********************************************************************************/
 #include <cinolib/dual_mesh.h>
 #include <cinolib/geometry/tetrahedron_utils.h>
