@@ -101,6 +101,12 @@ void Polyhedralmesh<M,V,E,F,P>::load(const char * filename)
         read_HEDRA(filename, tmp_verts, tmp_faces, tmp_polys, tmp_polys_face_winding);
         this->init(tmp_verts, tmp_faces, tmp_polys, tmp_polys_face_winding);
     }
+    else if (filetype.compare(".ovm") == 0 ||
+             filetype.compare(".OVM") == 0)
+    {
+        read_OVM(filename, tmp_verts, tmp_faces, tmp_polys, tmp_polys_face_winding);
+        this->init(tmp_verts, tmp_faces, tmp_polys, tmp_polys_face_winding);
+    }
     else if (filetype.compare(".mesh") == 0 ||
              filetype.compare(".MESH") == 0)
     {
@@ -122,7 +128,7 @@ void Polyhedralmesh<M,V,E,F,P>::load(const char * filename)
     else
     {
         std::cerr << "ERROR : " << __FILE__ << ", line " << __LINE__ << " : load() : file format not supported yet " << std::endl;
-    }    
+    }
 }
 
 //::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::

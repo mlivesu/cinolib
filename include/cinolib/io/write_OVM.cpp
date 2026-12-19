@@ -85,7 +85,7 @@ void write_OVM(const char                              * filename,
         f << m.faces_per_poly(pid);
         for(uint fid : m.adj_p2f(pid))
         {
-            int off = m.poly_face_winding(pid,fid)?0:1; // account for half-face orientation
+            int off = m.poly_face_winding(pid,fid)?1:0; // OVM half-face normals point inside the poly
             f << " " << fid*2+off;
         }
         f << "\n";

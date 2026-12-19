@@ -121,13 +121,11 @@ void Tetmesh<M,V,E,F,P>::load(const char * filename)
              filetype.compare(".TET") == 0)
     {
         read_TET(filename, tmp_verts, tmp_polys);
-    } else if (filetype.compare(".ovm") == 0 ||
-               filetype.compare(".OVM") == 0)
+    }
+    else if (filetype.compare(".ovm") == 0 ||
+             filetype.compare(".OVM") == 0)
     {
-        std::vector<uint> edges, polys;
-        std::vector<std::vector<uint>> faces;
-        read_OVM(filename, tmp_verts, edges, faces, polys);
-        tmp_polys = polys_from_serialized_vids(polys,4);
+        read_OVM(filename, tmp_verts, tmp_polys);
     }
     else
     {
@@ -571,7 +569,7 @@ bool Tetmesh<M,V,E,F,P>::edge_flip(const uint eid, const bool geometric_check) /
         tets[i][2] = this->face_vert_id(fid,2),
         tets[i][3] = opp;
         if(this->poly_face_is_CCW(pid,fid)) std::swap(tets[i][0],tets[i][1]);
-        
+
         // // this check is exact only if symbol CINOLIB_USES_SHEWCHUK_PREDICATES is defined
         if(geometric_check)
         {
@@ -1046,7 +1044,7 @@ uint Tetmesh<M,V,E,F,P>::poly_split(const uint pid, const uint vid)
 {
     assert(this->vert_valence(vid)==0);
     for(uint fid : this->adj_p2f(pid))
-    {        
+    {
         std::vector<uint> tet =
         {
             this->face_vert_id(fid,0),

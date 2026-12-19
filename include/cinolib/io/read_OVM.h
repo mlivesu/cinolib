@@ -1,6 +1,6 @@
 /********************************************************************************
 *  This file is part of CinoLib                                                 *
-*  Copyright(C) 2023: Federico Meloni                                           *
+*  Copyright(C) 2026: Marco Livesu                                              *
 *                                                                               *
 *  The MIT License                                                              *
 *                                                                               *
@@ -24,8 +24,10 @@
 *                                                                               *
 *  Author(s):                                                                   *
 *                                                                               *
-*     Federico Meloni (federico.meloni3@unica.it)                               *
+*     Marco Livesu (marco.livesu@gmail.com)                                     *
+*     https://mlivesu.github.io                                                 *
 *                                                                               *
+*     Department of Mathematics and Computer Science                            *
 *     University of Cagliari                                                    *
 *     Via Ospedale, 72                                                          *
 *     09124 Cagliari,                                                           *
@@ -40,19 +42,43 @@
 #include <cinolib/cino_inline.h>
 #include <cinolib/geometry/vec_mat.h>
 
-namespace cinolib {
+namespace cinolib
+{
 
+// Reading support for Open Volume Mesh (https://www.graphics.rwth-aachen.de/software/openvolumemesh/)
+// Official documentation on the file structure available here:
+//
+//    www.graphics.rwth-aachen.de/media/openvolumemesh_static/Documentation/OpenVolumeMesh-Doc-Latest/file_format.html
+//
+// Only the ASCII format is supported. Properties (if any) are ignored.
+//
+// In OVM a cell is a list of half-faces, and the normal of each half-face (right hand rule)
+// points INSIDE the cell. Conversely, in CinoLib polys_winding is true when the face normal
+// points OUTSIDE the poly. Half-face 2*fid has the same vertex order as face fid, therefore
+// it maps to winding=false, whereas half-face 2*fid+1 maps to winding=true.
+
+// general polyhedra (faces listed explicitly, polys as lists of faces)
+//
 CINO_INLINE
 void read_OVM(const char                     * filename,
               std::vector<vec3d>             & verts,
-              std::vector<uint>              & edges,
               std::vector<std::vector<uint>> & faces,
-              std::vector<uint>              & polys);
+              std::vector<std::vector<uint>> & polys,
+              std::vector<std::vector<bool>> & polys_winding);
 
+//::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+// tetrahedral or hexahedral meshes (polys as lists of verts, in the CinoLib standard ordering,
+// see TET_FACES and HEXA_FACES in standard_elements_tables.h). Mixed meshes are not supported
+//
+CINO_INLINE
+void read_OVM(const char                     * filename,
+              std::vector<vec3d>             & verts,
+              std::vector<std::vector<uint>> & polys);
 }
 
 #ifndef  CINO_STATIC_LIB
 #include "read_OVM.cpp"
 #endif
 
-#endif //CINO_READ_OVM_H
+#endif // CINO_READ_OVM_H
